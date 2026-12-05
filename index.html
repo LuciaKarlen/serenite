@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Serenité Aromas</title>
+<meta name="description" content="Sahumerios, velas, difusores y aromas para tu hogar. Hacé tu pedido por WhatsApp.">
+<link rel="icon" href="logo.jpg">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <img src="logo.jpg" alt="Serenité Aromas" class="logo">
+  <p class="bajada">Aromas para tu hogar · Freyre y San Francisco</p>
+</header>
+<nav id="filtros"></nav>
+<main id="productos"><p class="aviso">Cargando productos…</p></main>
+
+<button id="verCarrito" class="flotante" hidden>Ver pedido <span id="cuenta"></span></button>
+
+<div id="carrito" class="panel" hidden>
+  <div class="panel-in">
+    <button class="cerrar" id="cerrar" aria-label="Cerrar">×</button>
+    <h2>Tu pedido</h2>
+    <div id="items"></div>
+    <p class="total">Total: <b id="total"></b></p>
+    <label>Tu nombre<input id="nombre" autocomplete="name"></label>
+    <fieldset><legend>Entrega</legend>
+      <label class="op"><input type="radio" name="entrega" value="Retiro" checked> Retiro</label>
+      <label class="op"><input type="radio" name="entrega" value="Me lo llevan (Freyre)"> Me lo llevan (Freyre)</label>
+      <label class="op"><input type="radio" name="entrega" value="Me lo llevan (San Francisco)"> Me lo llevan (San Francisco)</label>
+    </fieldset>
+    <fieldset><legend>Pago</legend>
+      <label class="op"><input type="radio" name="pago" value="Transferencia" checked> Transferencia</label>
+      <label class="op"><input type="radio" name="pago" value="Efectivo"> Efectivo</label>
+    </fieldset>
+    <button id="enviar" class="btn">Enviar pedido por WhatsApp</button>
+    <p class="chico">Te confirmamos disponibilidad y coordinamos la entrega por WhatsApp.</p>
+  </div>
+</div>
+
+<footer>Serenité Aromas · <a href="https://www.instagram.com/serenite_aromas/" target="_blank" rel="noopener">@serenite_aromas</a></footer>
+<script src="config.js"></script>
+<script src="catalogo.js"></script>
+</body>
+</html>
