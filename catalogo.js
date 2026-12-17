@@ -32,15 +32,16 @@
   function armar(filas) {
     const [cab, ...datos] = filas;
     const ix = n => cab.findIndex(h => h.trim().toLowerCase() === n);
-    const I = { id: ix('id'), tipo: ix('tipo'), linea: ix('línea'), aroma: ix('aroma'), precio: ix('precio'), estado: ix('estado'), foto: ix('foto') };
+    const I = { id: ix('id'), tipo: ix('tipo'), linea: ix('línea'), aroma: ix('aroma'), precio: ix('precio'), estado: ix('estado'), foto: ix('foto'), unid: ix('unidades'), fotop: ix('foto producto') };
     const mapa = new Map();
     datos.forEach(r => {
       if (!r[I.linea]) return;
       const k = r[I.tipo] + '|' + r[I.linea];
       if (!mapa.has(k)) mapa.set(k, { tipo: r[I.tipo], linea: r[I.linea], foto: '', aromas: [] });
       const l = mapa.get(k);
-      if (!l.foto && r[I.foto]) l.foto = r[I.foto];
-      l.aromas.push({ id: r[I.id], aroma: r[I.aroma], precio: num(r[I.precio]), disponible: r[I.estado] === 'Disponible' });
+      const fotoP = I.fotop >= 0 ? r[I.fotop] : '';
+      if (!l.foto && (fotoP || r[I.foto])) l.foto = fotoP || r[I.foto];
+      l.aromas.push({ id: r[I.id], aroma: r[I.aroma], foto: r[I.foto] || fotoP, precio: num(r[I.precio]), disponible: r[I.estado] === 'Disponible', unid: I.unid >= 0 ? num(r[I.unid]) : 0 });
     });
     lineas = [...mapa.values()].sort((a, b) =>
       (b.aromas.some(x => x.disponible) - a.aromas.some(x => x.disponible)) || cmpTipo(a.tipo, b.tipo) || a.linea.localeCompare(b.linea, 'es'));
@@ -62,6 +63,7 @@
       return `<article class="prod">${foto}<div class="info">
         <h3>${esc(l.linea)}</h3>
         <div class="precio">${min !== max ? 'desde ' : ''}${fmt(min)}</div>
+        ${l.aromas[0].unid > 0 ? `<div class="unidad">Caja x${l.aromas[0].unid} · ${fmt(min / l.aromas[0].unid)} c/u</div>` : ''}
         ${hay ? `<select data-n="${n}">${opciones}</select>
         <div class="acciones"><input type="number" min="1" value="1" inputmode="numeric" aria-label="Cantidad"><button class="btn" data-n="${n}">Agregar</button></div>`
         : '<div class="agotado">Sin stock por ahora</div>'}
@@ -69,6 +71,11 @@
     }).join('') || '<p class="aviso">No hay productos en esta categoría.</p>';
     $('productos').querySelectorAll('.prod select').forEach(s => {
       const primera = [...s.options].find(o => !o.disabled); if (primera) s.value = primera.value;
+      // al elegir un aroma con foto propia, se muestra esa foto
+      s.onchange = () => {
+        const l = vis[s.dataset.n], a = l.aromas.find(x => String(x.id) === s.value), img = s.closest('.prod').querySelector('img');
+        if (img && a) img.src = a.foto || l.foto;
+      };
     });
     $('productos').querySelectorAll('button.btn').forEach(b => b.onclick = () => {
       const l = vis[b.dataset.n], card = b.closest('.prod');

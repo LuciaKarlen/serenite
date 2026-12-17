@@ -38,3 +38,4 @@ legend { color:var(--gris); font-size:14px; padding:0 4px; }
 .chico { font-size:13px; color:var(--gris); text-align:center; }
 footer { text-align:center; color:var(--gris); font-size:14px; padding:24px 16px 90px; }
 footer a { color:var(--violeta); }
+.unidad { color:var(--gris); font-size:13px; margin-top:-4px; }
